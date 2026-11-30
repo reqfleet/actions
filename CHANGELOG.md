@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.4](https://github.com/reqfleet/actions/compare/v0.1.3...v0.1.4) (2026-11-30)
+
+
+### Bug Fixes
+
+* check collection triggerable status before launching ([ab07ad0](https://github.com/reqfleet/actions/commit/ab07ad046c2d1fae300f1b7d54c8854ee61e92a2))
+* check collection triggerable status before launching ([14d303e](https://github.com/reqfleet/actions/commit/14d303e9dc1a72230e39236a0725c7443c2f26e7))
+
 ## [0.1.3](https://github.com/reqfleet/actions/compare/v0.1.2...v0.1.3) (2026-07-28)
 
 
