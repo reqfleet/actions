@@ -190,15 +190,31 @@ async function run() {
       core.info('REQFLEET_API_ENDPOINT set as environment variable.');
     }
 
-    // Execute rqt collection launch
-    core.info(`Attempting to launch collection: ${collectionId}`);
+    // Check if the collection engines are already triggerable
+    let isTriggerable = false;
+    core.info(`Checking status for collection: ${collectionId}`);
     try {
-      const launchOutput = await execCommand(rqtPath, ['collection', 'launch', `--collection-id=${collectionId}`]);
-      core.info(`rqt collection launch output: ${launchOutput}`);
-    } catch (launchError: any) {
-      core.error(`Launch Command failed. Stderr: ${launchError.stderr}`);
-      core.setFailed(`Failed to launch collection: ${launchError.error?.message || launchError}`);
-      return;
+      const statusOutput = await execCommand(rqtPath, ['collection', 'status', `--collection-id=${collectionId}`]);
+      core.info(`rqt collection status output: ${statusOutput}`);
+      const statusData = JSON.parse(statusOutput);
+      isTriggerable = statusData?.triggerable === true;
+    } catch (statusError: any) {
+      core.warning(`Failed to check collection status, proceeding with launch. ${statusError.stderr || statusError.error?.message || statusError.message || statusError}`);
+    }
+
+    if (isTriggerable) {
+      core.info(`Collection '${collectionId}' is already triggerable. Skipping launch.`);
+    } else {
+      // Execute rqt collection launch
+      core.info(`Attempting to launch collection: ${collectionId}`);
+      try {
+        const launchOutput = await execCommand(rqtPath, ['collection', 'launch', `--collection-id=${collectionId}`]);
+        core.info(`rqt collection launch output: ${launchOutput}`);
+      } catch (launchError: any) {
+        core.error(`Launch Command failed. Stderr: ${launchError.stderr}`);
+        core.setFailed(`Failed to launch collection: ${launchError.error?.message || launchError}`);
+        return;
+      }
     }
 
     // Implement trigger loop with timeout (6 minutes)
