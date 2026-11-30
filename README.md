@@ -1,10 +1,10 @@
 # Reqfleet Tests GitHub Action
 
-This GitHub Action allows you to integrate Reqfleet performance tests directly into your CI/CD workflows. It launches and triggers a specified Reqfleet collection, retrieves the run summary, and can optionally fail the workflow based on defined latency and status code thresholds.
+This GitHub Action allows you to integrate Reqfleet performance tests directly into your CI/CD workflows. It checks if a specified Reqfleet collection is already triggerable (launching it if not), triggers the collection, retrieves the run summary, and can optionally fail the workflow based on defined latency and status code thresholds.
 
 ## Features
 
-*   **Automated Test Execution**: Launch and trigger Reqfleet collections from your GitHub Actions workflow.
+*   **Automated Test Execution**: Check status, launch if needed, and trigger Reqfleet collections from your GitHub Actions workflow.
 *   **Performance Monitoring**: Get a summary of your collection run, including latency percentiles and HTTP status code distributions.
 *   **Threshold Enforcement**: Automatically fail your workflow if performance metrics (latency, status codes) exceed predefined thresholds.
 *   **Cross-Platform Compatibility**: Supports Linux and Windows runners with `amd64` and `arm64` architectures.
